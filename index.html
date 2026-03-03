@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Meihua 4 Bab 8 · Rilakkuma (Total 77 Soal)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', '幼圆', Yuanti SC, sans-serif;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fde9e0 0%, #f9d8c6 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            position: relative;
+            touch-action: pan-y;
+        }
+        body::after {
+            content: "🧸🐻🍯";
+            font-size: 120px;
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            opacity: 0.1;
+            pointer-events: none;
+            transform: rotate(-5deg);
+            z-index: 0;
+        }
+        .game-wrapper {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 250, 240, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 20px 30px rgba(233, 176, 123, 0.5), inset 0 2px 10px #ffeecc;
+            border: 5px solid #b97c5b;
+            padding: 20px 15px 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .credit {
+            background: #f5e1d3;
+            border-radius: 40px 40px 0 0;
+            margin: -20px -15px 10px -15px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #7b4b3a;
+            text-align: center;
+            border-bottom: 3px dashed #b97c5b;
+            letter-spacing: 1px;
+            box-shadow: inset 0 -3px 0 #e5c5aa;
+        }
+        .credit span {
+            background: #fdf8f2;
+            padding: 5px 18px;
+            border-radius: 50px;
+            display: inline-block;
+            border: 2px solid #cc9f7c;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fce6d2;
+            padding: 15px 20px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            border: 3px solid #c28d66;
+            box-shadow: 0 5px 0 #a5704b;
+        }
+        .pemain-info {
+            background: #ffe0b5;
+            border-radius: 40px;
+            padding: 8px 20px;
+            font-weight: bold;
+            color: #593c2e;
+            border: 2px solid #b97c5b;
+        }
+        .bagian-indicator {
+            background: #c4a27a;
+            color: white;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #7b4b3a;
+        }
+        .soal-container {
+            background: #fff8e7;
+            border-radius: 40px;
+            padding: 25px 15px;
+            margin: 15px 0;
+            border: 4px solid #e5b38e;
+            box-shadow: inset 0 0 0 3px #ffe0c0, 0 10px 0 #b0724f;
+            text-align: center;
+        }
+        .teks-soal {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #4d2f1f;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+        .pinyin-arti {
+            display: none;
+            font-size: 1.2rem;
+            color: #a06744;
+            margin-top: 10px;
+            font-style: italic;
+            background: #fff2e0;
+            padding: 8px;
+            border-radius: 30px;
+            border: 1px solid #dba776;
+        }
+        .dropzone-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .dropzone {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 100px;
+            min-height: 70px;
+            background: #fcedd9;
+            border: 4px dashed #cb7e54;
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #8b5a3c;
+            box-shadow: inset 0 2px 10px #dbaa7a;
+            transition: 0.2s;
+        }
+        .dropzone.filled {
+            background: #cce6cc;
+            border: 4px solid #6f9e6f;
+            color: #2d5a2d;
+        }
+        .kata-area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            background: #fbe5cf;
+            border-radius: 60px;
+            padding: 25px 15px;
+            margin-top: 20px;
+            border: 3px solid #dba776;
+            min-height: 130px;
+        }
+        .word-item {
+            background: #fdd9b5;
+            border: 3px solid #b45f2e;
+            color: #482818;
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 80px;
+            box-shadow: 0 6px 0 #8b4e28, 0 8px 12px rgba(0,0,0,0.2);
+            cursor: grab;
+            transition: 0.1s;
+            touch-action: none;
+            transform: scale(1);
+            display: inline-block;
+            line-height: 1;
+            user-select: none;
+            pointer-events: auto;
+        }
+        .word-item:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 0 #8b4e28;
+            cursor: grabbing;
+        }
+        .word-item.clone {
+            position: fixed;
+            z-index: 9999;
+            background: #ffdcaa;
+            border: 3px solid #ff8800;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            opacity: 0.9;
+            pointer-events: none;
+            transform: rotate(3deg);
+        }
+        .animasi-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -70%);
+            font-size: 5rem;
+            font-weight: bold;
+            padding: 20px 40px;
+            border-radius: 200px;
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            gap: 20px;
+            border: 6px solid;
+            white-space: nowrap;
+        }
+        .animasi-selamat {
+            border-color: #6bc46d;
+            background: #e3ffe3;
+            color: #2e7d32;
+        }
+        .animasi-boom {
+            border-color: #d45e5e;
+            background: #ffdcdc;
+            color: #a13030;
+        }
+        .login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            padding: 30px 0;
+        }
+        .login-screen input {
+            font-size: 2rem;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 4px solid #c28d66;
+            background: #fcf3e4;
+            text-align: center;
+            width: 80%;
+        }
+        .btn-mulai {
+            background: #c7a27b;
+            border: none;
+            font-size: 2.2rem;
+            padding: 15px 50px;
+            border-radius: 80px;
+            color: white;
+            border-bottom: 8px solid #7b5840;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-mulai:active {
+            border-bottom-width: 3px;
+            transform: translateY(5px);
+        }
+        .hidden {
+            display: none !important;
+        }
+        .footer-icon {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 2rem;
+            color: #aa7b5b;
+        }
+        .laporan-akhir {
+            background: #fce6d2;
+            border-radius: 50px;
+            padding: 20px;
+            font-size: 2rem;
+            text-align: center;
+            border: 5px solid #b97c5b;
+            margin: 20px 0;
+        }
+        .review-container {
+            background: #fff2e0;
+            border-radius: 40px;
+            padding: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 3px solid #dba776;
+            margin-top: 20px;
+            text-align: left;
+        }
+        .review-item {
+            background: white;
+            border-radius: 30px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 10px solid #b45f2e;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .review-item.benar {
+            border-left-color: #2e7d32;
+        }
+        .review-item.salah {
+            border-left-color: #a13030;
+        }
+        .review-item .soal {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        .review-item .detail {
+            font-size: 1.2rem;
+            color: #5a3f2b;
+        }
+        .review-item .jawaban-user {
+            font-weight: bold;
+        }
+        .btn-review {
+            background: #c7a27b;
+            border: none;
+            font-size: 1.8rem;
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: white;
+            border-bottom: 5px solid #7b5840;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        .btn-restart {
+            background: #c7a27b;
+            border: none;
+            font-size: 2rem;
+            padding: 15px 30px;
+            border-radius: 80px;
+            color: white;
+            border-bottom: 8px solid #7b5840;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="game-wrapper" id="gameWrapper">
+    <div class="credit"><span>🧸 by lcnpalembang-08994477998 🧸</span></div>
+
+    <!-- LAYAR IDENTITAS -->
+    <div id="loginScreen" class="login-screen">
+        <div style="font-size: 3rem;">🐻 RILAKKUMA 🍯</div>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23c48b5e'/%3E%3Ccircle cx='30' cy='35' r='10' fill='%233b2b1f'/%3E%3Ccircle cx='70' cy='35' r='10' fill='%233b2b1f'/%3E%3Ccircle cx='38' cy='28' r='3' fill='white'/%3E%3Ccircle cx='62' cy='28' r='3' fill='white'/%3E%3Ccircle cx='50' cy='65' r='15' fill='%23f0a57e'/%3E%3C/svg%3E" style="width:100px; height:100px;">
+        <input type="text" id="namaInput" placeholder="Nama pemain" value="" autocomplete="off">
+        <button class="btn-mulai" id="btnMulai">Mulai 🍯</button>
+    </div>
+
+    <!-- AREA GAME UTAMA -->
+    <div id="gameArea" class="hidden">
+        <div class="header">
+            <div class="pemain-info" id="pemainDisplay"></div>
+            <div class="bagian-indicator" id="bagianDisplay">Bab 8 · 填空</div>
+        </div>
+
+        <div class="soal-container">
+            <div class="teks-soal" id="teksSoal"></div>
+            <!-- Tempat untuk beberapa dropzone (bagian 4,5,9,13,14) -->
+            <div id="dropzoneContainer" class="dropzone-container"></div>
+            <!-- Tempat untuk pinyin/arti atau pesan jawaban benar -->
+            <div class="pinyin-arti" id="pinyinArti"></div>
+        </div>
+
+        <div id="kataContainer" class="kata-area"></div>
+
+        <!-- Laporan akhir + review -->
+        <div id="laporanContainer" class="hidden" style="text-align:center;"></div>
+
+        <div class="footer-icon">🧸  rilakkuma  🧸</div>
+    </div>
+</div>
+
+<!-- Animasi popup global -->
+<div id="animasiPopup" class="animasi-popup"></div>
+
+<script>
+    (function() {
+        // Proteksi
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'PrintScreen' || (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's' || e.key === 'v'))) {
+                e.preventDefault();
+                alert('📵 Tidak diizinkan!');
+            }
+        });
+
+        // Fungsi shuffle
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // ================== DATA SOAL LENGKAP ==================
+        // Bagian 1 (10 soal isian)
+        const baseSoalBagian1 = [
+            { teks: "羽毛球用的是羽毛______的球。", pinyin: "Yǔmáoqiú yòng de shì yǔmáo ______ de qiú.", arti: "Bulu tangkis menggunakan bola yang terbuat dari bulu ______.", jawaban: "做" },
+            { teks: "单打是一个人对______个人打。", pinyin: "Dān dǎ shì yīgè rén duì ______ gèrén dǎ.", arti: "Tunggal adalah satu orang melawan ______ orang.", jawaban: "一" },
+            { teks: "文艺表演中，男同学在台下______。", pinyin: "Wényì biǎoyǎn zhōng, nán tóngxué zài tái xià ______.", arti: "Dalam pertunjukan seni, siswa laki-laki di bawah panggung ______.", jawaban: "唱歌" },
+            { teks: "天明星期三晚上七点到八点______汉语。", pinyin: "Tiān míng xīngqīsān wǎnshang qī diǎn dào bā diǎn ______ hànyǔ.", arti: "Tian Ming Rabu malam jam 7 sampai 8 ______ bahasa Mandarin.", jawaban: ["学", "上"] },
+            { teks: "弟弟借哥哥的电脑做______作业。", pinyin: "Dìdi jiè gēgē de diànnǎo zuò ______ zuòyè.", arti: "Adik laki-laki meminjam komputer kakak untuk mengerjakan PR ______.", jawaban: "汉语" },
+            { teks: "文艺表演是早上______点开始的。", pinyin: "Wényì biǎoyǎn shì zǎoshang ______ diǎn kāishǐ de.", arti: "Pertunjukan seni dimulai jam ______ pagi.", jawaban: "八" },
+            { teks: "羽毛球比赛有男子单打和______单打。", pinyin: "Yǔmáoqiú bǐsài yǒu nánzǐ dān dǎ hé ______ dān dǎ.", arti: "Pertandingan bulu tangkis ada tunggal putra dan tunggal ______.", jawaban: "女子" },
+            { teks: "天明星期六早上和朋友______足球。", pinyin: "Tiān míng xīngqīliù zǎoshang hé péngyǒu ______ zúqiú.", arti: "Tian Ming Sabtu pagi ______ sepak bola dengan teman.", jawaban: "踢" },
+            { teks: "妈妈说把我跳舞的照片用______发给爸爸。", pinyin: "Māmā shuō bǎ wǒ tiàowǔ de zhàopiàn yòng ______ fā gěi bàba.", arti: "Ibu berkata foto saya menari dikirim ke ayah dengan ______.", jawaban: "手机" },
+            { teks: "弟弟做作业做了一个小时，但是还没做______。", pinyin: "Dìdi zuò zuòyè zuò le yī gè xiǎoshí, dànshì hái méi zuò ______.", arti: "Adik mengerjakan PR selama satu jam, tapi belum ______.", jawaban: "完" }
+        ];
+
+        // Bagian 2 (5 soal terjemahan)
+        const baseSoalBagian2 = [
+            { teks: "computer →", pinyin: "diànnǎo", arti: "komputer", jawaban: "电脑" },
+            { teks: "Chinese →", pinyin: "hànyǔ", arti: "bahasa Mandarin", jawaban: "汉语" },
+            { teks: "rest →", pinyin: "xiūxí", arti: "istirahat", jawaban: "休息" },
+            { teks: "time →", pinyin: "shíjiān", arti: "waktu", jawaban: "时间" },
+            { teks: "use →", pinyin: "yòng", arti: "menggunakan", jawaban: "用" }
+        ];
+
+        // Bagian 3 (10 soal membentuk kata)
+        const baseSoalBagian3 = [
+            { teks: "汉 →", pinyin: "hàn", arti: "aksara Han / Mandarin", jawaban: ["汉语", "汉字"] },
+            { teks: "休 →", pinyin: "xiū", arti: "berhenti / istirahat", jawaban: ["休息", "休假"] },
+            { teks: "羽 →", pinyin: "yǔ", arti: "bulu", jawaban: ["羽毛", "鸟羽"] },
+            { teks: "比 →", pinyin: "bǐ", arti: "membandingkan", jawaban: ["比赛", "比较"] },
+            { teks: "表 →", pinyin: "biǎo", arti: "menunjukkan / jam tangan", jawaban: ["表演", "手表"] },
+            { teks: "节 →", pinyin: "jié", arti: "bagian / festival", jawaban: ["节目", "节日"] },
+            { teks: "每 →", pinyin: "měi", arti: "setiap", jawaban: ["每天", "每次"] },
+            { teks: "用 →", pinyin: "yòng", arti: "menggunakan", jawaban: ["用语", "用手机", "用电脑"] },
+            { teks: "完 →", pinyin: "wán", arti: "selesai", jawaban: ["做完", "写完", "看完"] },
+            { teks: "借 →", pinyin: "jiè", arti: "meminjam", jawaban: ["借用", "借钱", "借东西"] }
+        ];
+
+        // Bagian 4 (10 soal pengelompokan radikal)
+        const baseSoalBagian4 = [
+            { teks: "球 → 王", pinyin: "radikal: wáng", arti: "radikal raja", jawaban: ["玩", "现"] },
+            { teks: "打 → 扌", pinyin: "radikal: tí shǒu páng", arti: "radikal tangan", jawaban: ["接", "把", "找"] },
+            { teks: "汉 → 氵", pinyin: "radikal: sān diǎn shuǐ", arti: "radikal air", jawaban: ["游", "泳", "汉", "演"] },
+            { teks: "唱 → 口", pinyin: "radikal: kǒu", arti: "radikal mulut", jawaban: ["吃", "喝"] },
+            { teks: "跳 → 足", pinyin: "radikal: zú", arti: "radikal kaki", jawaban: ["跑", "路"] },
+            { teks: "床 → 广", pinyin: "radikal: guǎng", arti: "radikal atap", jawaban: ["应", "店"] },
+            { teks: "课 → 讠", pinyin: "radikal: yán zì páng", arti: "radikal bicara", jawaban: ["语", "说"] },
+            { teks: "你 → 亻", pinyin: "radikal: dān lì rén", arti: "radikal orang", jawaban: ["他", "们"] },
+            { teks: "借 → 亻", pinyin: "radikal: dān lì rén", arti: "radikal orang", jawaban: ["休", "作"] },
+            { teks: "饱 → 饣", pinyin: "radikal: shí zì páng", arti: "radikal makanan", jawaban: ["饿", "饮"] }
+        ];
+
+        // Bagian 5 (5 soal menyusun kalimat)
+        const baseSoalBagian5 = [
+            { teks: "Susunlah: 了 / 我 / 作业 / 完 / 做", pinyin: "Wǒ zuò wán zuòyè le", arti: "Saya sudah selesai mengerjakan PR", kata: ["我", "做", "完", "作业", "了"], jawaban: ["我", "做", "完", "作业", "了"] },
+            { teks: "Susunlah: 用 / 完 / 电脑 / 了 / 弟弟", pinyin: "Dìdi yòng wán diànnǎo le", arti: "Adik sudah selesai menggunakan komputer", kata: ["弟弟", "用", "完", "电脑", "了"], jawaban: ["弟弟", "用", "完", "电脑", "了"] },
+            { teks: "Susunlah: 妈妈 / 做 / 饭 / 完 / 了", pinyin: "Māma zuò wán fàn le", arti: "Ibu sudah selesai memasak nasi", kata: ["妈妈", "做", "完", "饭", "了"], jawaban: ["妈妈", "做", "完", "饭", "了"] },
+            { teks: "Susunlah: 我们 / 参加 / 比赛 / 完 / 了", pinyin: "Wǒmen cānjiā wán bǐsài le", arti: "Kami sudah selesai mengikuti pertandingan", kata: ["我们", "参加", "完", "比赛", "了"], jawaban: ["我们", "参加", "完", "比赛", "了"] },
+            { teks: "Susunlah: 上 课 / 完 / 他 / 了", pinyin: "Tā shàng wán kè le", arti: "Dia sudah selesai kelas", kata: ["他", "上", "完", "课", "了"], jawaban: ["他", "上", "完", "课", "了"] }
+        ];
+
+        // Bagian 6 (5 soal pilihan ganda)
+        const baseSoalBagian6 = [
+            { teks: "姐姐跳舞跳得真（    ）。", pinyin: "Jiějie tiàowǔ tiào de zhēn hǎo", arti: "Kakak perempuan menari dengan sangat baik", jawaban: "好", options: ["好", "还", "的"] },
+            { teks: "我们班有十六个男同学和（    ）个同学。", pinyin: "Wǒmen bān yǒu shíliù gè nán tóngxué hé nǚ tóngxué", arti: "Kelas kami ada 16 siswa laki-laki dan siswa perempuan", jawaban: "女", options: ["男", "女", "人"] },
+            { teks: "比赛（    ）了，快坐好！", pinyin: "Bǐsài kāishǐ le, kuài zuò hǎo!", arti: "Pertandingan dimulai, cepat duduk!", jawaban: "开始", options: ["开始", "结束", "唱歌"] },
+            { teks: "他是第一个（    ）表演的人。", pinyin: "Tā shì dì yī gè chūtái biǎoyǎn de rén", arti: "Dia adalah orang pertama yang tampil", jawaban: "出场", options: ["出场", "上台", "回家"] },
+            { teks: "我（    ）你天天开心。", pinyin: "Wǒ xīwàng nǐ tiāntiān kāixīn", arti: "Aku berharap kamu senang setiap hari", jawaban: "希望", options: ["希望", "想", "能"] }
+        ];
+
+        // Bagian 7 (5 soal cerita waktu)
+        const baseSoalBagian7 = [
+            { teks: "我每天四点起床，六点半去学校。我多长时间准备？", pinyin: "Wǒ měitiān sì diǎn qǐchuáng, liù diǎn bàn qù xuéxiào. Wǒ duō cháng shíjiān zhǔnbèi?", arti: "Berapa lama saya bersiap?", jawaban: "两个半小时", options: ["两个半小时", "两个小时", "三个小时", "两个半"] },
+            { teks: "我从家六点去，到学校六点八十分。我多长时间在路上？", pinyin: "Wǒ cóng jiā liù diǎn qù, dào xuéxiào liù diǎn bāshí fēn. Wǒ duō cháng shíjiān zài lùshàng?", arti: "Berapa lama di perjalanan?", jawaban: "一个小时二十分", options: ["一个小时二十分", "八十分钟", "一小时二十分", "一个半小时"] },
+            { teks: "我每天早上 07:30 上课。下午15:00 下课。我一天上几个小时的课？", pinyin: "Wǒ měitiān zǎoshang 07:30 shàngkè. Xiàwǔ 15:00 xiàkè. Wǒ yītiān shàng jǐ gè xiǎoshí de kè?", arti: "Berapa jam pelajaran sehari?", jawaban: "七个半小时", options: ["七个半小时", "七小时", "七个半", "八小时"] },
+            { teks: "妹妹 16:15开始上课，上了90分钟的课。几点下课？", pinyin: "Mèimei 16:15 kāishǐ shàngkè, shàng le 90 fēnzhōng de kè. Jǐ diǎn xiàkè?", arti: "Jam berapa selesai?", jawaban: "五点四十五分", options: ["五点四十五分", "五点半", "五点三刻", "十七点四十五"] },
+            { teks: "弟弟做了一个半小时作业。晚上八点做完。他几点开始？", pinyin: "Dìdi zuò le yī gè bàn xiǎoshí zuòyè. Wǎnshang bā diǎn zuò wán. Tā jǐ diǎn kāishǐ?", arti: "Jam berapa mulai?", jawaban: "六点半", options: ["六点半", "六点", "七点", "六点三十分"] }
+        ];
+
+        // Bagian 8 (5 soal pilihan ganda baru)
+        const baseSoalBagian8 = [
+            { teks: "我_______睡八个小时。", pinyin: "Wǒ měitiān shuì bā gè xiǎoshí.", arti: "Saya tidur delapan jam setiap hari.", jawaban: "每天", options: ["每天", "每时", "每年", "每月"] },
+            { teks: "一年有________。", pinyin: "Yī nián yǒu shí'èr gè yuè.", arti: "Satu tahun ada dua belas bulan.", jawaban: "十二个月", options: ["十二个月", "十二天", "十二周", "十二年"] },
+            { teks: "他养了很多猫，_______猫都很漂亮。", pinyin: "Tā yǎng le hěn duō māo, měi zhī māo dōu hěn piàoliang.", arti: "Dia memelihara banyak kucing, setiap ekor kucing cantik.", jawaban: "每只", options: ["每只", "每个", "每头", "每条"] },
+            { teks: "姐姐有很多衣服。________都是妈妈给她买的。", pinyin: "Jiějie yǒu hěn duō yīfú. Měi jiàn dōu shì māma gěi tā mǎi de.", arti: "Kakak punya banyak baju. Setiap potong dibelikan ibu.", jawaban: "每件", options: ["每件", "每双", "每条", "每套"] },
+            { teks: "我们学校里的，____________都有十九章椅子。", pinyin: "Wǒmen xuéxiào lǐ de, měi gè jiàoshì dōu yǒu shíjiǔ zhāng yǐzi.", arti: "Di sekolah kami, setiap kelas ada 19 kursi.", jawaban: "每个教室", options: ["每个教室", "每个班级", "每个学校", "每个房间"] }
+        ];
+
+        // Bagian 9 (1 soal melengkapi cerita dengan 12 rumpang)
+        const baseSoalBagian9 = [
+            {
+                teks: "弟弟 _____ 了我的 _____ 。弟弟说他 _____ 电脑做 _____ 作业。他还说能在十五 _____ 的 _____ 里把作业做完。我 _____ 十五分钟问他，“你的作业做 _____ 了吗？”但是他 _____ 都说 “还没有…”。_____ 了一个 _____ ，我看见弟弟睡觉了。我问他的时候，他说他在 _____ 呢。",
+                pinyin: "Dìdi jiè le wǒ de diànnǎo. Dìdi shuō tā yòng diànnǎo zuò hànyǔ zuòyè. Tā hái shuō néng zài shíwǔ fēnzhōng de shíjiān lǐ bǎ zuòyè zuò wán. Wǒ měi shíwǔ fēnzhōng wèn tā, “Nǐ de zuòyè zuò wán le ma?” Dànshì tā měi cì dōu shuō “Hái méiyǒu…”. Guò le yī gè xiǎoshí, wǒ kànjiàn dìdi shuìjiào le. Wǒ wèn tā de shíhou, tā shuō tā zài xiūxí ne.",
+                arti: "Adik meminjam komputerku. Adik bilang dia menggunakan komputer untuk mengerjakan PR Mandarin. Dia juga bilang bisa menyelesaikan PR dalam waktu 15 menit. Setiap 15 menit saya bertanya, 'Apakah PR-mu sudah selesai?' Tapi setiap kali dia bilang 'Belum...'. Setelah satu jam, saya melihat adik tidur. Saat saya tanya, dia bilang dia sedang istirahat.",
+                jawaban: ["借", "电脑", "用", "汉语", "分钟", "时间", "每", "完", "次", "过", "小时", "休息"],
+                kata: ["借", "电脑", "用", "汉语", "分钟", "时间", "每", "完", "次", "过", "小时", "休息"]
+            }
+        ];
+
+        // Bagian 10 (5 soal pilihan ganda waktu)
+        const baseSoalBagian10 = [
+            { teks: "我们每天的上课时间是从早上 07.00 到 中午 12.40。我们一天上几个小时的课？", pinyin: "Wǒmen měitiān de shàngkè shíjiān shì cóng zǎoshang 07:00 dào zhōngwǔ 12:40. Wǒmen yītiān shàng jǐ gè xiǎoshí de kè?", arti: "Waktu belajar kami setiap hari dari jam 7 pagi sampai 12:40 siang. Berapa jam kami belajar?", jawaban: "五个小时四十分钟", options: ["六个半小时", "五个小时四十分钟", "六个小时四十分钟"] },
+            { teks: "我做了很多作业，但是还没做完。我可以休息二十分钟吗？现在是下午四点，我想休息到几点？", pinyin: "Wǒ zuò le hěn duō zuòyè, dànshì hái méi zuò wán. Wǒ kěyǐ xiūxí èrshí fēnzhōng ma? Xiànzài shì xiàwǔ sì diǎn, wǒ xiǎng xiūxí dào jǐ diǎn?", arti: "Saya mengerjakan banyak PR, tapi belum selesai. Bolehkah saya istirahat 20 menit? Sekarang jam 4 sore, saya ingin istirahat sampai jam berapa?", jawaban: "四点二十分", options: ["四点半", "四点四十", "四点二十分"] },
+            { teks: "弟弟做了一个小时的作业，但是到现在还没做完。现在是下午四点半，弟弟几点开始做作业？", pinyin: "Dìdi zuò le yī gè xiǎoshí de zuòyè, dànshì dào xiànzài hái méi zuò wán. Xiànzài shì xiàwǔ sì diǎn bàn, dìdi jǐ diǎn kāishǐ zuò zuòyè?", arti: "Adik mengerjakan PR selama satu jam, tapi sampai sekarang belum selesai. Sekarang jam 4.30 sore, jam berapa adik mulai?", jawaban: "三点半", options: ["一点半", "两点半", "三点半"] },
+            { teks: "每天晚上我九点睡觉，早上五点半起床。我每天睡几个小时？", pinyin: "Měitiān wǎnshang wǒ jiǔ diǎn shuìjiào, zǎoshang wǔ diǎn bàn qǐchuáng. Wǒ měitiān shuì jǐ gè xiǎoshí?", arti: "Setiap malam saya tidur jam 9, bangun jam 5.30 pagi. Berapa jam saya tidur?", jawaban: "八个小时三十分钟", options: ["八个小时", "八个小时三十分钟", "九个小时三十分钟"] },
+            { teks: "小玉要上四十分钟的钢琴课。她四点半开始上课，她的课应该上到几点？", pinyin: "Xiǎo Yù yào shàng sìshí fēnzhōng de gāngqín kè. Tā sì diǎn bàn kāishǐ shàngkè, tā de kè yīnggāi shàng dào jǐ diǎn?", arti: "Xiao Yu akan les piano selama 40 menit. Dia mulai jam 4.30, jam berapa selesai?", jawaban: "五点十分", options: ["五点十分", "五点", "五点一刻"] }
+        ];
+
+        // ================== BAGIAN BARU (11-14) ==================
+        // Bagian 11 (5 soal pilihan ganda - struktur kalimat "selesai")
+        const baseSoalBagian11 = [
+            { teks: "Saya sudah selesai mengikuti lomba. A. 我参加完比赛了。 B. 我参加比赛完了。 C. 我参加完比赛。", pinyin: "Wǒ cānjiā wán bǐsài le.", arti: "Saya sudah selesai mengikuti lomba.", jawaban: "我参加完比赛了。", options: ["我参加完比赛了。", "我参加比赛完了。", "我参加完比赛。"] },
+            { teks: "Dia sudah selesai belajar. A. 他上课完了。 B. 他上完课了。 C. 他上完课。", pinyin: "Tā shàng wán kè le.", arti: "Dia sudah selesai belajar.", jawaban: "他上完课了。", options: ["他上课完了。", "他上完课了。", "他上完课。"] },
+            { teks: "Kami sudah menyelesaikan tugas. A. 我们做完作业。 B. 我们做作业完了。 C. 我们做完作业了。", pinyin: "Wǒmen zuò wán zuòyè le.", arti: "Kami sudah menyelesaikan tugas.", jawaban: "我们做完作业了。", options: ["我们做完作业。", "我们做作业完了。", "我们做完作业了。"] },
+            { teks: "Adik perempuan sudah selesai memakai komputer. A. 妹妹用电脑完了。 B. 妹妹用完电脑了。 C. 妹妹用完电脑。", pinyin: "Mèimei yòng wán diànnǎo le.", arti: "Adik perempuan sudah selesai memakai komputer.", jawaban: "妹妹用完电脑了。", options: ["妹妹用电脑完了。", "妹妹用完电脑了。", "妹妹用完电脑。"] },
+            { teks: "Ayah sudah selesai membaca buku. A. 爸爸看完书了。 B. 爸爸看书完了。 C. 爸爸看完书。", pinyin: "Bàba kàn wán shū le.", arti: "Ayah sudah selesai membaca buku.", jawaban: "爸爸看完书了。", options: ["爸爸看完书了。", "爸爸看书完了。", "爸爸看完书。"] }
+        ];
+
+        // Bagian 12 (5 soal isian "的" / "得")
+        const baseSoalBagian12 = [
+            { teks: "我借了朋友______书。", pinyin: "Wǒ jiè le péngyǒu ______ shū.", arti: "Saya meminjam buku teman.", jawaban: "的", options: ["的", "得"] },
+            { teks: "妹妹唱歌唱______很好听。", pinyin: "Mèimei chànggē chàng ______ hěn hǎotīng.", arti: "Adik perempuan menyanyi dengan sangat merdu.", jawaban: "得", options: ["的", "得"] },
+            { teks: "这是老师______电脑。", pinyin: "Zhè shì lǎoshī ______ diànnǎo.", arti: "Ini komputer guru.", jawaban: "的", options: ["的", "得"] },
+            { teks: "弟弟写作业写______很慢。", pinyin: "Dìdi xiě zuòyè xiě ______ hěn màn.", arti: "Adik laki-laki mengerjakan PR dengan lambat.", jawaban: "得", options: ["的", "得"] },
+            { teks: "妈妈做______菜很好吃。", pinyin: "Māma zuò ______ cài hěn hǎochī.", arti: "Masakan ibu enak.", jawaban: "的", options: ["的", "得"] }
+        ];
+
+        // Bagian 13 (1 soal melengkapi cerita dengan 5 rumpang)
+        const baseSoalBagian13 = [
+            {
+                teks: "弟弟 _____ 了我的电脑。弟弟说他要用电脑做 _____ 作业。他还说能在十五 _____ 的时间里把作业做完。我每十五分钟问他，“你的作业做完了吗？”.但是他每次都说 “还没有...”。_____ 了一个小时，我看见弟弟睡觉了。我问他的时候，他说他在 _____ 呢。",
+                pinyin: "Dìdi jiè le wǒ de diànnǎo. Dìdi shuō tā yào yòng diànnǎo zuò hànyǔ zuòyè. Tā hái shuō néng zài shíwǔ fēnzhōng de shíjiān lǐ bǎ zuòyè zuò wán. Wǒ měi shíwǔ fēnzhōng wèn tā, “Nǐ de zuòyè zuò wán le ma?”. Dànshì tā měi cì dōu shuō “Hái méiyǒu...”. Guò le yī gè xiǎoshí, wǒ kànjiàn dìdi shuìjiào le. Wǒ wèn tā de shíhou, tā shuō tā zài xiūxí ne.",
+                arti: "Adik meminjam komputerku. Adik bilang dia akan menggunakan komputer untuk mengerjakan PR Mandarin. Dia juga bilang bisa menyelesaikan PR dalam waktu 15 menit. Setiap 15 menit saya bertanya, 'Apakah PR-mu sudah selesai?' Tapi setiap kali dia bilang 'Belum...'. Setelah satu jam, saya melihat adik tidur. Saat saya tanya, dia bilang dia sedang istirahat.",
+                jawaban: ["借", "汉语", "分钟", "过", "休息"],
+                kata: ["借", "汉语", "分钟", "过", "休息"]
+            }
+        ];
+
+        // Bagian 14 (5 soal menyusun kalimat)
+        const baseSoalBagian14 = [
+            { teks: "Susunlah: 是 / 我 / 学生 / 四年级 / 的", pinyin: "Wǒ shì sì niánjí de xuéshēng.", arti: "Saya adalah siswa kelas 4.", kata: ["我", "是", "四年级", "的", "学生"], jawaban: ["我", "是", "四年级", "的", "学生"] },
+            { teks: "Susunlah: 合唱团 / 了 / 上台 / 已经", pinyin: "Héchàngtuán yǐjīng shàngtái le.", arti: "Paduan suara sudah naik panggung.", kata: ["合唱团", "已经", "上台", "了"], jawaban: ["合唱团", "已经", "上台", "了"] },
+            { teks: "Susunlah: 哥哥 / 得 / 跑 / 很快", pinyin: "Gēge pǎo de hěn kuài.", arti: "Kakak laki-laki berlari sangat cepat.", kata: ["哥哥", "跑", "得", "很快"], jawaban: ["哥哥", "跑", "得", "很快"] },
+            { teks: "Susunlah: 参加 / 你 / 比赛 / 想 / 吗 / 这次", pinyin: "Nǐ xiǎng cānjiā zhè cì bǐsài ma?", arti: "Apakah kamu ingin ikut pertandingan kali ini?", kata: ["你", "想", "参加", "这次", "比赛", "吗"], jawaban: ["你", "想", "参加", "这次", "比赛", "吗"] },
+            { teks: "Susunlah: 赢 / 希望 / 能 / 我们", pinyin: "Wǒmen xīwàng néng yíng.", arti: "Kami berharap bisa menang.", kata: ["我们", "希望", "能", "赢"], jawaban: ["我们", "希望", "能", "赢"] }
+        ];
+
+        // Kumpulan kata untuk bagian yang membutuhkan (bagian 1-4)
+        const semuaKataBagian1 = ["做", "一", "唱歌", "学", "上", "汉语", "八", "女子", "踢", "手机", "完"];
+        const semuaKataBagian2 = ["电脑", "汉语", "休息", "时间", "用", "手机", "唱歌", "做", "完", "八"];
+        const semuaKataBagian3 = [
+            "汉语", "汉字", "休息", "休假", "羽毛", "鸟羽", "比赛", "比较", "表演", "手表",
+            "节目", "节日", "每天", "每次", "用手机", "用电脑", "做完", "写完", "看完",
+            "借用", "借钱", "借东西"
+        ];
+        const semuaKataBagian4 = [
+            "玩", "现", "接", "把", "找", "游", "泳", "汉", "演", "吃", "喝", "跑", "路", "应", "店", "语", "说", "他", "们", "休", "作", "饿", "饮",
+             "跳", "唱",  "王", "口", "足", "广", "讠", "亻", "饣"
+        ];
+
+        // State global
+        let pemain = "";
+        let bagian = 1; // 1..14
+        let indexSoal = 0;
+        let currentSoal = null;
+        let availableWords = [];
+        let totalBenar = 0;
+        let totalSalah = 0;
+        let riwayat = [];
+
+        // Soal yang sudah diacak
+        let soalBagian1 = [];
+        let soalBagian2 = [];
+        let soalBagian3 = [];
+        let soalBagian4 = [];
+        let soalBagian5 = [];
+        let soalBagian6 = [];
+        let soalBagian7 = [];
+        let soalBagian8 = [];
+        let soalBagian9 = [];
+        let soalBagian10 = [];
+        let soalBagian11 = [];
+        let soalBagian12 = [];
+        let soalBagian13 = [];
+        let soalBagian14 = [];
+
+        // Drag state
+        let dragItem = null;
+        let clone = null;
+        let offsetX = 0, offsetY = 0;
+        let isDragging = false;
+
+        // Elemen
+        const loginScreen = document.getElementById('loginScreen');
+        const gameArea = document.getElementById('gameArea');
+        const pemainDisplay = document.getElementById('pemainDisplay');
+        const bagianDisplay = document.getElementById('bagianDisplay');
+        const teksSoal = document.getElementById('teksSoal');
+        const dropzoneContainer = document.getElementById('dropzoneContainer');
+        const pinyinArti = document.getElementById('pinyinArti');
+        const kataContainer = document.getElementById('kataContainer');
+        const laporanContainer = document.getElementById('laporanContainer');
+        const animasiPopup = document.getElementById('animasiPopup');
+
+        // Fungsi suara
+        let audioCtx = null;
+        function playSound(tinggi, durasi = 200) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.type = 'sine';
+                oscillator.frequency.value = tinggi;
+                gainNode.gain.value = 0.3;
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + durasi / 1000);
+            } catch (e) {}
+        }
+        function suaraBenar() { playSound(800, 200); }
+        function suaraSalah() { playSound(300, 300); }
+
+        // Fungsi untuk me-restart game dari awal (tanpa login ulang)
+        function restartGame() {
+            totalBenar = 0;
+            totalSalah = 0;
+            riwayat = [];
+            soalBagian1 = shuffleArray([...baseSoalBagian1]);
+            soalBagian2 = shuffleArray([...baseSoalBagian2]);
+            soalBagian3 = shuffleArray([...baseSoalBagian3]);
+            soalBagian4 = shuffleArray([...baseSoalBagian4]);
+            soalBagian5 = shuffleArray([...baseSoalBagian5]);
+            soalBagian6 = shuffleArray([...baseSoalBagian6]);
+            soalBagian7 = shuffleArray([...baseSoalBagian7]);
+            soalBagian8 = shuffleArray([...baseSoalBagian8]);
+            soalBagian9 = [...baseSoalBagian9];
+            soalBagian10 = shuffleArray([...baseSoalBagian10]);
+            soalBagian11 = shuffleArray([...baseSoalBagian11]);
+            soalBagian12 = shuffleArray([...baseSoalBagian12]);
+            soalBagian13 = [...baseSoalBagian13];
+            soalBagian14 = shuffleArray([...baseSoalBagian14]);
+            mulaiBagian1();
+        }
+
+        // Tombol mulai
+        document.getElementById('btnMulai').addEventListener('click', () => {
+            let nama = document.getElementById('namaInput').value.trim();
+            if (nama === '') nama = 'Pemain';
+            pemain = nama;
+            pemainDisplay.innerText = `🐻 ${pemain}`;
+            loginScreen.classList.add('hidden');
+            gameArea.classList.remove('hidden');
+            restartGame();
+        });
+
+        // Fungsi untuk setiap bagian
+        function mulaiBagian1() { bagian=1; indexSoal=0; availableWords = shuffleArray([...semuaKataBagian1]); bagianDisplay.innerText = 'Bab 8 · 填空 (1/10)'; laporanContainer.classList.add('hidden'); renderSoalBagian1(); renderKata(); }
+        function renderSoalBagian1() { if (indexSoal < soalBagian1.length) { currentSoal = soalBagian1[indexSoal]; teksSoal.innerHTML = currentSoal.teks.replace('______', '<span class="dropzone" id="dropzone">_____</span>'); dropzoneContainer.innerHTML = ''; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · 填空 (${indexSoal+1}/10)`; } else { mulaiBagian2(); } }
+
+        function mulaiBagian2() { bagian=2; indexSoal=0; availableWords = shuffleArray([...semuaKataBagian2]); bagianDisplay.innerText = 'Bab 8 · Tarik Kata (1/5)'; renderSoalBagian2(); renderKata(); }
+        function renderSoalBagian2() { if (indexSoal < soalBagian2.length) { currentSoal = soalBagian2[indexSoal]; teksSoal.innerHTML = `${currentSoal.teks} <span class="dropzone" id="dropzone">_____</span>`; dropzoneContainer.innerHTML = ''; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · Tarik Kata (${indexSoal+1}/5)`; } else { mulaiBagian3(); } }
+
+        function mulaiBagian3() { bagian=3; indexSoal=0; availableWords = shuffleArray([...semuaKataBagian3]); bagianDisplay.innerText = 'Bab 8 · 组词语 (1/10)'; renderSoalBagian3(); renderKata(); }
+        function renderSoalBagian3() { if (indexSoal < soalBagian3.length) { currentSoal = soalBagian3[indexSoal]; teksSoal.innerHTML = `${currentSoal.teks} <span class="dropzone" id="dropzone">_____</span>`; dropzoneContainer.innerHTML = ''; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · 组词语 (${indexSoal+1}/10)`; } else { mulaiBagian4(); } }
+
+        function mulaiBagian4() { bagian=4; indexSoal=0; availableWords = shuffleArray([...semuaKataBagian4]); bagianDisplay.innerText = 'Bab 8 · 部首 (1/10)'; renderSoalBagian4(); renderKata(); }
+        function renderSoalBagian4() { if (indexSoal < soalBagian4.length) { currentSoal = soalBagian4[indexSoal]; currentSoal.userAnswers = []; teksSoal.innerHTML = currentSoal.teks; let dzHtml = ''; for (let i=0; i<currentSoal.jawaban.length; i++) { dzHtml += `<span class="dropzone" id="dropzone${i}" data-index="${i}">_____</span>`; } dropzoneContainer.innerHTML = dzHtml; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · 部首 (${indexSoal+1}/10)`; } else { mulaiBagian5(); } }
+
+        function mulaiBagian5() { bagian=5; indexSoal=0; renderSoalBagian5(); }
+        function renderSoalBagian5() { if (indexSoal < soalBagian5.length) { currentSoal = soalBagian5[indexSoal]; currentSoal.userAnswers = []; teksSoal.innerHTML = currentSoal.teks; let dzHtml = ''; for (let i=0; i<currentSoal.kata.length; i++) { dzHtml += `<span class="dropzone" id="dropzone${i}" data-index="${i}">_____</span>`; } dropzoneContainer.innerHTML = dzHtml; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · 连词成句 (${indexSoal+1}/5)`; availableWords = shuffleArray([...currentSoal.kata]); renderKata(); } else { mulaiBagian6(); } }
+
+        function mulaiBagian6() { bagian=6; indexSoal=0; renderSoalBagian6(); }
+        function renderSoalBagian6() { if (indexSoal < soalBagian6.length) { currentSoal = soalBagian6[indexSoal]; teksSoal.innerHTML = currentSoal.teks.replace('（    ）', '<span class="dropzone" id="dropzone">_____</span>'); dropzoneContainer.innerHTML = ''; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · Pilihan Ganda (${indexSoal+1}/5)`; availableWords = shuffleArray([...currentSoal.options]); renderKata(); } else { mulaiBagian7(); } }
+
+        function mulaiBagian7() { bagian=7; indexSoal=0; renderSoalBagian7(); }
+        function renderSoalBagian7() { if (indexSoal < soalBagian7.length) { currentSoal = soalBagian7[indexSoal]; teksSoal.innerHTML = currentSoal.teks + ' <span class="dropzone" id="dropzone">_____</span>'; dropzoneContainer.innerHTML = ''; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · 回答问题 (${indexSoal+1}/5)`; availableWords = shuffleArray([...currentSoal.options]); renderKata(); } else { mulaiBagian8(); } }
+
+        function mulaiBagian8() { bagian=8; indexSoal=0; renderSoalBagian8(); }
+        function renderSoalBagian8() { if (indexSoal < soalBagian8.length) { currentSoal = soalBagian8[indexSoal]; teksSoal.innerHTML = currentSoal.teks.replace('_______', '<span class="dropzone" id="dropzone">_____</span>'); dropzoneContainer.innerHTML = ''; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · Pilihan Ganda 2 (${indexSoal+1}/5)`; availableWords = shuffleArray([...currentSoal.options]); renderKata(); } else { mulaiBagian9(); } }
+
+        function mulaiBagian9() { bagian=9; indexSoal=0; renderSoalBagian9(); }
+        function renderSoalBagian9() { if (indexSoal < soalBagian9.length) { currentSoal = soalBagian9[indexSoal]; currentSoal.userAnswers = []; teksSoal.innerHTML = currentSoal.teks; let dzHtml = ''; for (let i=0; i<currentSoal.jawaban.length; i++) { dzHtml += `<span class="dropzone" id="dropzone${i}" data-index="${i}">_____</span>`; } dropzoneContainer.innerHTML = dzHtml; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · 完成故事 (1/1)`; availableWords = shuffleArray([...currentSoal.kata]); renderKata(); } else { mulaiBagian10(); } }
+
+        function mulaiBagian10() { bagian=10; indexSoal=0; renderSoalBagian10(); }
+        function renderSoalBagian10() { if (indexSoal < soalBagian10.length) { currentSoal = soalBagian10[indexSoal]; teksSoal.innerHTML = currentSoal.teks + ' <span class="dropzone" id="dropzone">_____</span>'; dropzoneContainer.innerHTML = ''; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · Pilihan Waktu (${indexSoal+1}/5)`; availableWords = shuffleArray([...currentSoal.options]); renderKata(); } else { mulaiBagian11(); } }
+
+        function mulaiBagian11() { bagian=11; indexSoal=0; renderSoalBagian11(); }
+        function renderSoalBagian11() { if (indexSoal < soalBagian11.length) { currentSoal = soalBagian11[indexSoal]; teksSoal.innerHTML = currentSoal.teks + ' <span class="dropzone" id="dropzone">_____</span>'; dropzoneContainer.innerHTML = ''; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · Pilihan 1 (${indexSoal+1}/5)`; availableWords = shuffleArray([...currentSoal.options]); renderKata(); } else { mulaiBagian12(); } }
+
+        function mulaiBagian12() { bagian=12; indexSoal=0; renderSoalBagian12(); }
+        function renderSoalBagian12() { if (indexSoal < soalBagian12.length) { currentSoal = soalBagian12[indexSoal]; teksSoal.innerHTML = currentSoal.teks.replace('______', '<span class="dropzone" id="dropzone">_____</span>'); dropzoneContainer.innerHTML = ''; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · 的/得 (${indexSoal+1}/5)`; availableWords = shuffleArray([...currentSoal.options]); renderKata(); } else { mulaiBagian13(); } }
+
+        function mulaiBagian13() { bagian=13; indexSoal=0; renderSoalBagian13(); }
+        function renderSoalBagian13() { if (indexSoal < soalBagian13.length) { currentSoal = soalBagian13[indexSoal]; currentSoal.userAnswers = []; teksSoal.innerHTML = currentSoal.teks; let dzHtml = ''; for (let i=0; i<currentSoal.jawaban.length; i++) { dzHtml += `<span class="dropzone" id="dropzone${i}" data-index="${i}">_____</span>`; } dropzoneContainer.innerHTML = dzHtml; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · 完成故事2 (1/1)`; availableWords = shuffleArray([...currentSoal.kata]); renderKata(); } else { mulaiBagian14(); } }
+
+        function mulaiBagian14() { bagian=14; indexSoal=0; renderSoalBagian14(); }
+        function renderSoalBagian14() { if (indexSoal < soalBagian14.length) { currentSoal = soalBagian14[indexSoal]; currentSoal.userAnswers = []; teksSoal.innerHTML = currentSoal.teks; let dzHtml = ''; for (let i=0; i<currentSoal.kata.length; i++) { dzHtml += `<span class="dropzone" id="dropzone${i}" data-index="${i}">_____</span>`; } dropzoneContainer.innerHTML = dzHtml; pinyinArti.style.display = 'none'; pinyinArti.innerText = ''; bagianDisplay.innerText = `Bab 8 · 连词成句2 (${indexSoal+1}/5)`; availableWords = shuffleArray([...currentSoal.kata]); renderKata(); } else { tampilLaporanAkhir(); } }
+
+        function tampilLaporanAkhir() {
+            teksSoal.innerHTML = '';
+            dropzoneContainer.innerHTML = '';
+            pinyinArti.style.display = 'none';
+            pinyinArti.innerText = '';
+            kataContainer.innerHTML = '';
+            bagianDisplay.innerText = 'Bab 8 · Selesai';
+            laporanContainer.classList.remove('hidden');
+
+            let reviewHTML = riwayat.map((item, idx) => {
+                let statusClass = item.benar ? 'benar' : 'salah';
+                let tanda = item.benar ? '✅' : '❌';
+                let jawabanUserStr = Array.isArray(item.jawabanUser) ? item.jawabanUser.join(', ') : item.jawabanUser;
+                let jawabanBenarStr = Array.isArray(item.jawabanBenar) ? item.jawabanBenar.join(' / ') : item.jawabanBenar;
+                return `
+                    <div class="review-item ${statusClass}">
+                        <div class="soal">${idx+1}. ${item.soal}</div>
+                        <div class="detail">${item.pinyin || ''} — ${item.arti || ''}</div>
+                        <div class="jawaban-user">Jawaban Anda: <strong>${jawabanUserStr}</strong> ${tanda}</div>
+                        <div>Jawaban benar: ${jawabanBenarStr}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const totalSoal = 77;
+            const persentase = ((totalBenar / totalSoal) * 100).toFixed(1);
+
+            laporanContainer.innerHTML = `
+                <div class="laporan-akhir">
+                    🎉 LAPORAN ${pemain} 🎉<br>
+                    ✅ Benar: ${totalBenar}<br>
+                    ❌ Salah: ${totalSalah}<br>
+                    📊 Total: ${totalSoal} soal<br>
+                    🎯 Skor: ${persentase}%
+                </div>
+                <button class="btn-review" id="btnToggleReview">📋 Lihat Detail Jawaban</button>
+                <div id="reviewDetail" class="review-container hidden" style="margin-top:15px;">
+                    ${reviewHTML}
+                </div>
+                <button class="btn-restart" id="btnRestart">🍯 Main Lagi</button>
+            `;
+
+            document.getElementById('btnToggleReview').addEventListener('click', () => {
+                const reviewDiv = document.getElementById('reviewDetail');
+                reviewDiv.classList.toggle('hidden');
+            });
+
+            document.getElementById('btnRestart').addEventListener('click', () => {
+                gameArea.classList.add('hidden');
+                loginScreen.classList.remove('hidden');
+                document.getElementById('namaInput').value = '';
+            });
+        }
+
+        function renderKata() {
+            kataContainer.innerHTML = '';
+            availableWords.forEach(kata => {
+                const span = document.createElement('span');
+                span.className = 'word-item';
+                span.setAttribute('data-word', kata);
+                span.innerText = kata;
+                kataContainer.appendChild(span);
+            });
+            initDrag();
+        }
+
+        // ========== DRAG & DROP SYSTEM ==========
+        function initDrag() {
+            const words = document.querySelectorAll('.word-item');
+            words.forEach(el => {
+                el.removeEventListener('pointerdown', onPointerDown);
+                el.addEventListener('pointerdown', onPointerDown);
+            });
+        }
+
+        function onPointerDown(e) {
+            e.preventDefault();
+            if (isDragging) return;
+            const target = e.target.closest('.word-item');
+            if (!target) return;
+            dragItem = target;
+            const rect = target.getBoundingClientRect();
+            clone = target.cloneNode(true);
+            clone.classList.add('clone');
+            clone.style.left = rect.left + 'px';
+            clone.style.top = rect.top + 'px';
+            clone.style.width = rect.width + 'px';
+            clone.style.height = rect.height + 'px';
+            clone.style.position = 'fixed';
+            clone.style.margin = '0';
+            document.body.appendChild(clone);
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+            target.style.opacity = '0.4';
+            isDragging = true;
+            document.addEventListener('pointermove', onPointerMove);
+            document.addEventListener('pointerup', onPointerUp);
+            document.addEventListener('pointercancel', onPointerCancel);
+        }
+
+        function onPointerMove(e) {
+            e.preventDefault();
+            if (!clone || !isDragging) return;
+            clone.style.left = (e.clientX - offsetX) + 'px';
+            clone.style.top = (e.clientY - offsetY) + 'px';
+        }
+
+        function onPointerUp(e) {
+            if (!isDragging) { cleanupDrag(); return; }
+            e.preventDefault();
+            if (clone && dragItem) {
+                const word = dragItem.dataset.word;
+                const dropzones = document.querySelectorAll('.dropzone');
+                let targetDrop = null;
+                for (let dz of dropzones) {
+                    const rect = dz.getBoundingClientRect();
+                    const cloneRect = clone.getBoundingClientRect();
+                    const overlap = !(cloneRect.right < rect.left || cloneRect.left > rect.right || cloneRect.bottom < rect.top || cloneRect.top > rect.bottom);
+                    if (overlap) { targetDrop = dz; break; }
+                }
+                if (targetDrop) {
+                    if (bagian === 4 || bagian === 5 || bagian === 9 || bagian === 13 || bagian === 14) {
+                        if (bagian === 4) prosesJawabanBagian4(word, targetDrop);
+                        else if (bagian === 5) prosesJawabanBagian5(word, targetDrop);
+                        else if (bagian === 9) prosesJawabanBagian9(word, targetDrop);
+                        else if (bagian === 13) prosesJawabanBagian13(word, targetDrop);
+                        else if (bagian === 14) prosesJawabanBagian14(word, targetDrop);
+                    } else {
+                        if (targetDrop.id === 'dropzone') {
+                            prosesJawabanBagian123(word);
+                        } else {
+                            suaraSalah();
+                            tampilAnimasi('💥 SALAH 💥', 'boom');
+                            setTimeout(() => { tampilSkorDanRestart(); }, 800);
+                            dragItem.style.opacity = '';
+                        }
+                    }
+                } else {
+                    dragItem.style.opacity = '';
+                }
+            }
+            cleanupDrag();
+        }
+
+        function onPointerCancel(e) { cleanupDrag(); }
+        function cleanupDrag() {
+            if (clone) { clone.remove(); clone = null; }
+            if (dragItem) { dragItem.style.opacity = ''; dragItem = null; }
+            isDragging = false;
+            document.removeEventListener('pointermove', onPointerMove);
+            document.removeEventListener('pointerup', onPointerUp);
+            document.removeEventListener('pointercancel', onPointerCancel);
+        }
+
+        function tampilSkorDanRestart() {
+            const totalSoal = 77;
+            const persentase = ((totalBenar / totalSoal) * 100).toFixed(1);
+            const pesan = `Skor sementara: ${totalBenar} benar, ${totalSalah} salah (${persentase}%)`;
+            pinyinArti.innerText = pesan;
+            pinyinArti.style.display = 'block';
+            setTimeout(() => {
+                pinyinArti.style.display = 'none';
+                pinyinArti.innerText = '';
+                restartGame();
+            }, 2000);
+        }
+
+        // ========== PROSES JAWABAN UNTUK SINGLE DROPZONE ==========
+        function prosesJawabanBagian123(word) {
+            if (!currentSoal) return;
+            let benar = false;
+            if (Array.isArray(currentSoal.jawaban)) {
+                benar = currentSoal.jawaban.includes(word);
+            } else {
+                benar = (word === currentSoal.jawaban);
+            }
+            let jawabanBenar = Array.isArray(currentSoal.jawaban) ? currentSoal.jawaban.join(' / ') : currentSoal.jawaban;
+            if (benar) {
+                totalBenar++;
+                suaraBenar();
+                tampilAnimasi('✨ BENAR ✨', 'selamat');
+                const indexWord = availableWords.indexOf(word);
+                if (indexWord !== -1) availableWords.splice(indexWord, 1);
+                if (dragItem) dragItem.remove();
+                const drop = document.getElementById('dropzone');
+                if (drop) { drop.innerText = word; drop.classList.add('filled'); }
+                riwayat.push({ soal: currentSoal.teks, pinyin: currentSoal.pinyin || '', arti: currentSoal.arti || '', jawabanUser: word, benar: true, jawabanBenar: jawabanBenar });
+                setTimeout(() => {
+                    animasiPopup.style.display = 'none';
+                    if (bagian === 1) { indexSoal++; if (indexSoal < soalBagian1.length) { renderSoalBagian1(); renderKata(); } else { mulaiBagian2(); } }
+                    else if (bagian === 2) { indexSoal++; if (indexSoal < soalBagian2.length) { renderSoalBagian2(); renderKata(); } else { mulaiBagian3(); } }
+                    else if (bagian === 3) { indexSoal++; if (indexSoal < soalBagian3.length) { renderSoalBagian3(); renderKata(); } else { mulaiBagian4(); } }
+                    else if (bagian === 6) { indexSoal++; if (indexSoal < soalBagian6.length) { renderSoalBagian6(); } else { mulaiBagian7(); } }
+                    else if (bagian === 7) { indexSoal++; if (indexSoal < soalBagian7.length) { renderSoalBagian7(); } else { mulaiBagian8(); } }
+                    else if (bagian === 8) { indexSoal++; if (indexSoal < soalBagian8.length) { renderSoalBagian8(); } else { mulaiBagian9(); } }
+                    else if (bagian === 10) { indexSoal++; if (indexSoal < soalBagian10.length) { renderSoalBagian10(); } else { mulaiBagian11(); } }
+                    else if (bagian === 11) { indexSoal++; if (indexSoal < soalBagian11.length) { renderSoalBagian11(); } else { mulaiBagian12(); } }
+                    else if (bagian === 12) { indexSoal++; if (indexSoal < soalBagian12.length) { renderSoalBagian12(); } else { mulaiBagian13(); } }
+                }, 1000);
+            } else {
+                totalSalah++;
+                suaraSalah();
+                tampilAnimasi('💥 BOOM 💥', 'boom');
+                pinyinArti.innerText = 'Jawaban benar: ' + currentSoal.jawaban;
+                pinyinArti.style.display = 'block';
+                riwayat.push({ soal: currentSoal.teks, pinyin: currentSoal.pinyin || '', arti: currentSoal.arti || '', jawabanUser: word, benar: false, jawabanBenar: jawabanBenar });
+                setTimeout(() => {
+                    animasiPopup.style.display = 'none';
+                    pinyinArti.style.display = 'none';
+                    pinyinArti.innerText = '';
+                    tampilSkorDanRestart();
+                }, 800);
+            }
+        }
+
+        // ========== PROSES JAWABAN UNTUK MULTIPLE DROPZONE ==========
+        // Bagian 4 (radikal)
+        function prosesJawabanBagian4(word, targetDrop) {
+            if (!currentSoal || bagian !== 4) return;
+            if (targetDrop.classList.contains('filled')) {
+                suaraSalah(); tampilAnimasi('💥 SUDAH TERISI 💥', 'boom');
+                setTimeout(() => { animasiPopup.style.display = 'none'; tampilSkorDanRestart(); }, 800);
+                if (dragItem) dragItem.style.opacity = '';
+                return;
+            }
+            const jawabanBenar = currentSoal.jawaban;
+            if (!jawabanBenar.includes(word)) {
+                totalSalah++; suaraSalah(); tampilAnimasi('💥 BOOM 💥', 'boom');
+                if (!currentSoal.userAnswers) currentSoal.userAnswers = [];
+                currentSoal.userAnswers.push({ word, benar: false });
+                setTimeout(() => { animasiPopup.style.display = 'none'; tampilSkorDanRestart(); }, 800);
+                if (dragItem) dragItem.style.opacity = '';
+                return;
+            }
+            totalBenar++; suaraBenar(); tampilAnimasi('✨ BENAR ✨', 'selamat');
+            const indexWord = availableWords.indexOf(word);
+            if (indexWord !== -1) availableWords.splice(indexWord, 1);
+            if (dragItem) dragItem.remove();
+            targetDrop.innerText = word; targetDrop.classList.add('filled');
+            if (!currentSoal.userAnswers) currentSoal.userAnswers = [];
+            currentSoal.userAnswers.push({ word, benar: true });
+            const allFilled = Array.from(document.querySelectorAll('.dropzone')).every(dz => dz.classList.contains('filled'));
+            if (allFilled) {
+                const jawabanUser = currentSoal.userAnswers.map(a => a.word);
+                const semuaBenar = currentSoal.userAnswers.every(a => a.benar) && jawabanUser.length === currentSoal.jawaban.length;
+                riwayat.push({ soal: currentSoal.teks, pinyin: currentSoal.pinyin || '', arti: currentSoal.arti || '', jawabanUser: jawabanUser, benar: semuaBenar, jawabanBenar: currentSoal.jawaban.join(' / ') });
+                setTimeout(() => {
+                    animasiPopup.style.display = 'none';
+                    indexSoal++;
+                    if (indexSoal < soalBagian4.length) { renderSoalBagian4(); renderKata(); } else { mulaiBagian5(); }
+                }, 1000);
+            } else { setTimeout(() => { animasiPopup.style.display = 'none'; }, 1000); }
+        }
+
+        // Bagian 5 (susun kalimat)
+        function prosesJawabanBagian5(word, targetDrop) {
+            if (!currentSoal || bagian !== 5) return;
+            if (targetDrop.classList.contains('filled')) {
+                suaraSalah(); tampilAnimasi('💥 SUDAH TERISI 💥', 'boom');
+                setTimeout(() => { animasiPopup.style.display = 'none'; tampilSkorDanRestart(); }, 800);
+                if (dragItem) dragItem.style.opacity = '';
+                return;
+            }
+            if (!currentSoal.kata.includes(word)) {
+                suaraSalah(); tampilAnimasi('💥 BOOM 💥', 'boom');
+                setTimeout(() => { animasiPopup.style.display = 'none'; tampilSkorDanRestart(); }, 800);
+                if (dragItem) dragItem.style.opacity = '';
+                return;
+            }
+            targetDrop.innerText = word; targetDrop.classList.add('filled');
+            const indexWord = availableWords.indexOf(word);
+            if (indexWord !== -1) availableWords.splice(indexWord, 1);
+            if (dragItem) dragItem.remove();
+            if (!currentSoal.userAnswers) currentSoal.userAnswers = [];
+            const dropIndex = parseInt(targetDrop.dataset.index);
+            currentSoal.userAnswers[dropIndex] = word;
+            const allFilled = Array.from(document.querySelectorAll('.dropzone')).every(dz => dz.classList.contains('filled'));
+            if (allFilled) {
+                const userOrder = [];
+                for (let i=0; i<currentSoal.kata.length; i++) {
+                    const dz = document.getElementById(`dropzone${i}`);
+                    userOrder.push(dz.innerText);
+                }
+                const benar = userOrder.join('') === currentSoal.jawaban.join('');
+                if (benar) {
+                    totalBenar++; suaraBenar(); tampilAnimasi('✨ BENAR ✨', 'selamat');
+                    riwayat.push({ soal: currentSoal.teks, pinyin: currentSoal.pinyin || '', arti: currentSoal.arti || '', jawabanUser: userOrder, benar: true, jawabanBenar: currentSoal.jawaban.join(' ') });
+                    setTimeout(() => {
+                        animasiPopup.style.display = 'none';
+                        indexSoal++;
+                        if (indexSoal < soalBagian5.length) { renderSoalBagian5(); } else { mulaiBagian6(); }
+                    }, 1000);
+                } else {
+                    totalSalah++; suaraSalah(); tampilAnimasi('💥 BOOM 💥', 'boom');
+                    for (let i=0; i<currentSoal.kata.length; i++) {
+                        const dz = document.getElementById(`dropzone${i}`);
+                        dz.innerText = '_____'; dz.classList.remove('filled');
+                    }
+                    availableWords = shuffleArray([...currentSoal.kata]);
+                    renderKata();
+                    setTimeout(() => { animasiPopup.style.display = 'none'; tampilSkorDanRestart(); }, 1000);
+                }
+            } else { setTimeout(() => { animasiPopup.style.display = 'none'; }, 1000); }
+        }
+
+        // Bagian 9 (cerita 12 rumpang)
+        function prosesJawabanBagian9(word, targetDrop) {
+            if (!currentSoal || bagian !== 9) return;
+            if (targetDrop.classList.contains('filled')) {
+                suaraSalah(); tampilAnimasi('💥 SUDAH TERISI 💥', 'boom');
+                setTimeout(() => { animasiPopup.style.display = 'none'; tampilSkorDanRestart(); }, 800);
+                if (dragItem) dragItem.style.opacity = '';
+                return;
+            }
+            if (!currentSoal.kata.includes(word)) {
+                suaraSalah(); tampilAnimasi('💥 BOOM 💥', 'boom');
+                setTimeout(() => { animasiPopup.style.display = 'none'; tampilSkorDanRestart(); }, 800);
+                if (dragItem) dragItem.style.opacity = '';
+                return;
+            }
+            targetDrop.innerText = word; targetDrop.classList.add('filled');
+            const indexWord = availableWords.indexOf(word);
+            if (indexWord !== -1) availableWords.splice(indexWord, 1);
+            if (dragItem) dragItem.remove();
+            if (!currentSoal.userAnswers) currentSoal.userAnswers = [];
+            const dropIndex = parseInt(targetDrop.dataset.index);
+            currentSoal.userAnswers[dropIndex] = word;
+            const allFilled = Array.from(document.querySelectorAll('.dropzone')).every(dz => dz.classList.contains('filled'));
+            if (allFilled) {
+                const userOrder = [];
+                for (let i=0; i<currentSoal.jawaban.length; i++) {
+                    const dz = document.getElementById(`dropzone${i}`);
+                    userOrder.push(dz.innerText);
+                }
+                const benar = userOrder.join('') === currentSoal.jawaban.join('');
+                if (benar) {
+                    totalBenar++; suaraBenar(); tampilAnimasi('✨ BENAR ✨', 'selamat');
+                    riwayat.push({ soal: currentSoal.teks, pinyin: currentSoal.pinyin || '', arti: currentSoal.arti || '', jawabanUser: userOrder, benar: true, jawabanBenar: currentSoal.jawaban.join(' / ') });
+                    setTimeout(() => {
+                        animasiPopup.style.display = 'none';
+                        indexSoal++;
+                        if (indexSoal < soalBagian9.length) { renderSoalBagian9(); } else { mulaiBagian10(); }
+                    }, 1000);
+                } else {
+                    totalSalah++; suaraSalah(); tampilAnimasi('💥 BOOM 💥', 'boom');
+                    pinyinArti.innerText = 'Jawaban benar: ' + currentSoal.jawaban.join(' → ');
+                    pinyinArti.style.display = 'block';
+                    for (let i=0; i<currentSoal.jawaban.length; i++) {
+                        const dz = document.getElementById(`dropzone${i}`);
+                        dz.innerText = '_____'; dz.classList.remove('filled');
+                    }
+                    availableWords = shuffleArray([...currentSoal.kata]);
+                    renderKata();
+                    setTimeout(() => {
+                        animasiPopup.style.display = 'none';
+                        pinyinArti.style.display = 'none';
+                        pinyinArti.innerText = '';
+                        tampilSkorDanRestart();
+                    }, 1000);
+                }
+            } else { setTimeout(() => { animasiPopup.style.display = 'none'; }, 1000); }
+        }
+
+        // Bagian 13 (cerita 5 rumpang)
+        function prosesJawabanBagian13(word, targetDrop) {
+            if (!currentSoal || bagian !== 13) return;
+            if (targetDrop.classList.contains('filled')) {
+                suaraSalah(); tampilAnimasi('💥 SUDAH TERISI 💥', 'boom');
+                setTimeout(() => { animasiPopup.style.display = 'none'; tampilSkorDanRestart(); }, 800);
+                if (dragItem) dragItem.style.opacity = '';
+                return;
+            }
+            if (!currentSoal.kata.includes(word)) {
+                suaraSalah(); tampilAnimasi('💥 BOOM 💥', 'boom');
+                setTimeout(() => { animasiPopup.style.display = 'none'; tampilSkorDanRestart(); }, 800);
+                if (dragItem) dragItem.style.opacity = '';
+                return;
+            }
+            targetDrop.innerText = word; targetDrop.classList.add('filled');
+            const indexWord = availableWords.indexOf(word);
+            if (indexWord !== -1) availableWords.splice(indexWord, 1);
+            if (dragItem) dragItem.remove();
+            if (!currentSoal.userAnswers) currentSoal.userAnswers = [];
+            const dropIndex = parseInt(targetDrop.dataset.index);
+            currentSoal.userAnswers[dropIndex] = word;
+            const allFilled = Array.from(document.querySelectorAll('.dropzone')).every(dz => dz.classList.contains('filled'));
+            if (allFilled) {
+                const userOrder = [];
+                for (let i=0; i<currentSoal.jawaban.length; i++) {
+                    const dz = document.getElementById(`dropzone${i}`);
+                    userOrder.push(dz.innerText);
+                }
+                const benar = userOrder.join('') === currentSoal.jawaban.join('');
+                if (benar) {
+                    totalBenar++; suaraBenar(); tampilAnimasi('✨ BENAR ✨', 'selamat');
+                    riwayat.push({ soal: currentSoal.teks, pinyin: currentSoal.pinyin || '', arti: currentSoal.arti || '', jawabanUser: userOrder, benar: true, jawabanBenar: currentSoal.jawaban.join(' / ') });
+                    setTimeout(() => {
+                        animasiPopup.style.display = 'none';
+                        indexSoal++;
+                        if (indexSoal < soalBagian13.length) { renderSoalBagian13(); } else { mulaiBagian14(); }
+                    }, 1000);
+                } else {
+                    totalSalah++; suaraSalah(); tampilAnimasi('💥 BOOM 💥', 'boom');
+                    pinyinArti.innerText = 'Jawaban benar: ' + currentSoal.jawaban.join(' → ');
+                    pinyinArti.style.display = 'block';
+                    for (let i=0; i<currentSoal.jawaban.length; i++) {
+                        const dz = document.getElementById(`dropzone${i}`);
+                        dz.innerText = '_____'; dz.classList.remove('filled');
+                    }
+                    availableWords = shuffleArray([...currentSoal.kata]);
+                    renderKata();
+                    setTimeout(() => {
+                        animasiPopup.style.display = 'none';
+                        pinyinArti.style.display = 'none';
+                        pinyinArti.innerText = '';
+                        tampilSkorDanRestart();
+                    }, 1000);
+                }
+            } else { setTimeout(() => { animasiPopup.style.display = 'none'; }, 1000); }
+        }
+
+        // Bagian 14 (susun kalimat)
+        function prosesJawabanBagian14(word, targetDrop) {
+            if (!currentSoal || bagian !== 14) return;
+            if (targetDrop.classList.contains('filled')) {
+                suaraSalah(); tampilAnimasi('💥 SUDAH TERISI 💥', 'boom');
+                setTimeout(() => { animasiPopup.style.display = 'none'; tampilSkorDanRestart(); }, 800);
+                if (dragItem) dragItem.style.opacity = '';
+                return;
+            }
+            if (!currentSoal.kata.includes(word)) {
+                suaraSalah(); tampilAnimasi('💥 BOOM 💥', 'boom');
+                setTimeout(() => { animasiPopup.style.display = 'none'; tampilSkorDanRestart(); }, 800);
+                if (dragItem) dragItem.style.opacity = '';
+                return;
+            }
+            targetDrop.innerText = word; targetDrop.classList.add('filled');
+            const indexWord = availableWords.indexOf(word);
+            if (indexWord !== -1) availableWords.splice(indexWord, 1);
+            if (dragItem) dragItem.remove();
+            if (!currentSoal.userAnswers) currentSoal.userAnswers = [];
+            const dropIndex = parseInt(targetDrop.dataset.index);
+            currentSoal.userAnswers[dropIndex] = word;
+            const allFilled = Array.from(document.querySelectorAll('.dropzone')).every(dz => dz.classList.contains('filled'));
+            if (allFilled) {
+                const userOrder = [];
+                for (let i=0; i<currentSoal.kata.length; i++) {
+                    const dz = document.getElementById(`dropzone${i}`);
+                    userOrder.push(dz.innerText);
+                }
+                const benar = userOrder.join('') === currentSoal.jawaban.join('');
+                if (benar) {
+                    totalBenar++; suaraBenar(); tampilAnimasi('✨ BENAR ✨', 'selamat');
+                    riwayat.push({ soal: currentSoal.teks, pinyin: currentSoal.pinyin || '', arti: currentSoal.arti || '', jawabanUser: userOrder, benar: true, jawabanBenar: currentSoal.jawaban.join(' ') });
+                    setTimeout(() => {
+                        animasiPopup.style.display = 'none';
+                        indexSoal++;
+                        if (indexSoal < soalBagian14.length) { renderSoalBagian14(); } else { tampilLaporanAkhir(); }
+                    }, 1000);
+                } else {
+                    totalSalah++; suaraSalah(); tampilAnimasi('💥 BOOM 💥', 'boom');
+                    for (let i=0; i<currentSoal.kata.length; i++) {
+                        const dz = document.getElementById(`dropzone${i}`);
+                        dz.innerText = '_____'; dz.classList.remove('filled');
+                    }
+                    availableWords = shuffleArray([...currentSoal.kata]);
+                    renderKata();
+                    setTimeout(() => { animasiPopup.style.display = 'none'; tampilSkorDanRestart(); }, 1000);
+                }
+            } else { setTimeout(() => { animasiPopup.style.display = 'none'; }, 1000); }
+        }
+
+        function tampilAnimasi(teks, tipe) {
+            animasiPopup.innerText = teks;
+            animasiPopup.className = 'animasi-popup';
+            if (tipe === 'selamat') animasiPopup.classList.add('animasi-selamat');
+            else animasiPopup.classList.add('animasi-boom');
+            animasiPopup.style.display = 'flex';
+        }
+
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'PrintScreen') alert('📸 Mohon tidak mengambil screenshot.');
+        });
+
+        animasiPopup.style.display = 'none';
+    })();
+</script>
+</body>
+</html>
